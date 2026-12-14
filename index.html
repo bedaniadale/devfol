@@ -29,7 +29,7 @@
   <!-- Fonts load without blocking first paint; the system stack shows until they swap in. -->
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=4">
 
   <!-- Runs before first paint: .js enables the reveal-on-scroll hidden state and
        the deck arrows, so with scripts off nothing is ever hidden. -->
@@ -61,6 +61,7 @@
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3C6.9 3 3 6.7 3 11.4c0 2.5 1.1 4.6 2.9 6.1V21l3.1-1.7c.9.3 1.9.4 3 .4 5.1 0 9-3.7 9-8.4S17.1 3 12 3Zm.9 11.2-2.3-2.4-4.4 2.4 4.8-5.1 2.3 2.4 4.4-2.4-4.8 5.1Z" fill="currentColor"/></symbol>
     <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" fill="currentColor"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.6 13.9 7 22l5-2.8 5 2.8-1.6-8.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -75,6 +76,7 @@
   <header class="side" id="side">
     <div class="side-top">
       <a href="#top" class="side-id">
+        <img class="side-av" src="main.jpg" alt="" width="40" height="40" decoding="async">
         <span><b>Dale Bedania</b><small>AI &amp; Automation Engineer | Full-stack Developer</small></span>
       </a>
       <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="sideMenu" aria-label="Open menu">
@@ -82,7 +84,10 @@
       </button>
     </div>
     <div class="side-menu" id="sideMenu">
+      <p class="side-label" aria-hidden="true">On this page</p>
+      <!-- A reading index: the rail fills as you scroll through each section. -->
       <nav class="side-nav" aria-label="Sections">
+        <span class="sn-rail" aria-hidden="true"><i></i></span>
         <a href="#work">Projects</a>
         <a href="#design">Design</a>
         <a href="#experience">Professional experience</a>
@@ -92,12 +97,15 @@
         <a href="#recognition">Recognition</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a href="mailto:dale.bedania10@gmail.com?subject=Project%20inquiry" class="btn btn-primary side-cta"><svg class="ic"><use href="#i-mail"/></svg> Start a project</a>
-      <div class="side-foot">
-        <a href="works/Bedania_Dale_Resume_2026.pdf" download="Bedania_Dale_Resume_2026.pdf"><svg class="ic"><use href="#i-download"/></svg> CV</a>
-        <a href="#welcome" data-welcome><svg class="ic"><use href="#i-play"/></svg> Reel</a>
-        <a href="https://www.linkedin.com/in/dale-bedania/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/bedaniadale" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <div class="side-card">
+        <p class="side-status"><span class="status-dot" aria-hidden="true"></span> Available for new projects</p>
+        <a href="mailto:dale.bedania10@gmail.com?subject=Project%20inquiry" class="btn btn-primary btn-sm side-cta"><svg class="ic"><use href="#i-mail"/></svg> Start a project</a>
+        <div class="side-foot">
+          <a href="works/Bedania_Dale_Resume_2026.pdf" download="Bedania_Dale_Resume_2026.pdf"><svg class="ic"><use href="#i-download"/></svg> CV</a>
+          <a href="#welcome" data-welcome><svg class="ic"><use href="#i-play"/></svg> Reel</a>
+          <a href="https://www.linkedin.com/in/dale-bedania/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/bedaniadale" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#i-github"/></svg> GitHub</a>
+        </div>
       </div>
     </div>
   </header>
@@ -120,8 +128,8 @@
             <a href="mailto:dale.bedania10@gmail.com?subject=Project%20inquiry" class="btn btn-primary">
               <svg class="ic"><use href="#i-mail"/></svg> Start a project
             </a>
-            <a href="https://m.me/bedaniadale" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-              <svg class="ic"><use href="#i-chat"/></svg> Message on Messenger
+            <a href="design/" class="btn btn-ghost" target="_blank" rel="noopener" data-showcase="Graphic design &amp; video editing" data-eyebrow="Design portfolio" aria-haspopup="dialog">
+              <svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg> View design portfolio
             </a>
           </div>
           <p class="hero-links">
@@ -183,7 +191,10 @@
       <div class="wrap">
         <header class="section-head reveal">
           <p class="eyebrow">Design practice</p>
-          <h2>A developer who also designs</h2>
+          <div class="head-row">
+            <h2>A developer who also designs</h2>
+            <a href="design/" class="btn btn-ghost btn-sm folio-btn" target="_blank" rel="noopener" data-showcase="Graphic design &amp; video editing" data-eyebrow="Design portfolio" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg> View design portfolio</a>
+          </div>
           <p class="lede">Posters, social carousels, short-form reels and brand work.</p>
         </header>
         <div class="strip reveal" data-auto><div class="strip-head"><h3 class="strip-title">Graphics &amp; carousels</h3><div class="strip-nav"><button type="button" class="strip-btn" data-strip="prev" aria-label="Previous graphics"><svg class="ic"><use href="#i-prev"/></svg></button><button type="button" class="strip-btn" data-strip="next" aria-label="Next graphics"><svg class="ic"><use href="#i-next"/></svg></button></div></div>
@@ -438,9 +449,9 @@
   <!-- Showcase viewer: full-screen iframe for the product showcases (site.js initShowcaseViewer). -->
   <dialog class="sv" id="showcaseViewer" aria-labelledby="svTitle">
     <div class="sv-bar">
-      <p class="sv-title"><span class="sv-eyebrow">Showcase</span> <b id="svTitle"></b></p>
+      <p class="sv-title"><span class="sv-eyebrow" id="svEyebrow">Showcase</span> <b id="svTitle"></b></p>
       <a class="sv-btn" id="svOpen" href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg><span>New tab</span></a>
-      <button type="button" class="sv-btn sv-close" id="svClose" aria-label="Close showcase" autofocus><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg><span>Close</span></button>
+      <button type="button" class="sv-btn sv-close" id="svClose" aria-label="Close" autofocus><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg><span>Close</span></button>
     </div>
     <iframe class="sv-frame" id="svFrame" src="about:blank" title="Product showcase"></iframe>
   </dialog>
@@ -466,6 +477,6 @@
     </div>
   </dialog>
 
-  <script src="site.js" defer></script>
+  <script src="site.js?v=3" defer></script>
 </body>
 </html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dale Bedania · Graphic design &amp; video editing</title>
+  <meta name="description" content="Instagram carousels, campaign graphics and short-form video by Dale Bedania, graphic designer and video editor based in Pampanga, Philippines.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=9">
+</head>
+<body>
+  <a class="skip" href="#carousels">Skip to the work</a>
+
+  <header class="bar">
+    <a class="bar__name" href="#top">Dale Bedania</a>
+    <nav class="bar__nav" aria-label="Sections">
+      <a href="#reel">Showreel</a>
+      <a href="#carousels">Carousels</a>
+      <a href="#black-friday">Campaign</a>
+      <a href="#motion">Video</a>
+      <a href="#graphics">Design</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="btn btn--small" href="mailto:dale.bedania10@gmail.com">Email me</a>
+  </header>
+
+  <main id="top">
+    <!-- Light table: real pieces of work, draggable -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <h1 id="hero-title" class="hero__name"><span>Dale</span> <span>Bedania</span></h1>
+        <p class="hero__lede"><span class="sr-only">I design Instagram carousels, campaign graphics, logos and thumbnails, and I cut short-form video, website reels and promos. Everything on this table is real client and channel work.</span><span aria-hidden="true">I design <span class="rot" data-words="Instagram carousels|campaign graphics|logos and brands|YouTube thumbnails">Instagram carousels</span><br>and I cut <span class="rot" data-words="short-form video|website reels|promo videos|explainer shorts">short-form video</span>.<br>Everything on this table is real work.</span></p>
+        <div class="hero__actions">
+          <a class="btn" href="#carousels">See the carousels</a>
+          <a class="btn btn--ghost" href="#motion">Watch the shorts</a>
+        </div>
+      </div>
+      <div class="table" id="table" aria-label="A pile of design pieces. Drag them around, double-click to open one.">
+        <p class="table__hint" aria-hidden="true">Drag the pieces. Double-click to open.</p>
+      </div>
+      <dl class="hero__facts">
+        <div><dt id="fact-slides">471</dt><dd>carousel slides for one brand</dd></div>
+        <div><dt id="fact-shorts">29</dt><dd>shorts edited</dd></div>
+        <div><dt>Pampanga, PH</dt><dd>open to remote, full-time or contract</dd></div>
+      </dl>
+    </section>
+
+    <!-- Statement: builds word by word as you scroll -->
+    <section class="say" id="say">
+      <div class="say__pin">
+        <p class="say__text">I design for the scroll: carousels people swipe to the last slide, thumbnails that earn the tap, and cuts that land on the beat.</p>
+      </div>
+    </section>
+
+    <!-- Edit bay: a live cut of real clips, with a scrubbable timeline -->
+    <section class="bay" id="reel" aria-labelledby="bay-title">
+      <div class="bay__inner">
+        <div class="block__head crop">
+          <h2 id="bay-title">Showreel, cut live</h2>
+          <p>This edit runs in your browser from clips on this page: explainer shorts, website reels and a sale promo. Drag the playhead to scrub, or click a clip to jump to it.</p>
+        </div>
+        <div class="bay__desk">
+          <div class="bay__monitor">
+            <video id="bay-a" muted playsinline preload="auto" aria-hidden="true"></video>
+            <video id="bay-b" muted playsinline preload="auto" aria-hidden="true"></video>
+            <span class="bay__safe" aria-hidden="true"></span>
+          </div>
+          <div class="bay__panel">
+            <p class="bay__tc" id="bay-tc" aria-label="Timecode">00:00:00:00</p>
+            <p class="bay__now"><span id="bay-series">Clip</span> <strong id="bay-clip">Loading</strong></p>
+            <div class="bay__transport">
+              <button class="btn btn--light" id="bay-play" type="button">Pause</button>
+              <button class="btn btn--ghost-light" id="bay-sound" type="button">Sound on</button>
+              <button class="btn btn--ghost-light" id="bay-open" type="button">Watch this clip</button>
+            </div>
+            <dl class="bay__specs">
+              <div><dt>Clips</dt><dd id="bay-count">8</dd></div>
+              <div><dt>Length</dt><dd id="bay-len">0:19</dd></div>
+              <div><dt>Frame rate</dt><dd>30 fps</dd></div>
+              <div><dt>Format</dt><dd>9:16, 1080×1920</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="bay__tl" id="bay-tl" role="slider" tabindex="0" aria-label="Showreel timeline, use arrow keys to scrub" aria-valuemin="0" aria-valuemax="19" aria-valuenow="0">
+          <div class="bay__lanes" id="bay-lanes">
+            <div class="bay__ruler" id="bay-ruler" aria-hidden="true"></div>
+            <div class="bay__track" data-label="V1" id="bay-v1" aria-hidden="true"></div>
+            <div class="bay__track bay__track--a" data-label="A1" id="bay-a1" aria-hidden="true"></div>
+            <div class="bay__playhead" id="bay-ph" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="band" data-words="Carousels|Campaigns|Branding|Posters|Thumbnails|Characters" aria-hidden="true"><div class="band__row"></div></div>
+
+    <section class="block" id="carousels" aria-labelledby="carousels-title">
+      <div class="block__head crop">
+        <h2 id="carousels-title">Instagram carousels</h2>
+        <p>Educational carousels for a health coaching brand. Each set is 9 to 15 slides that take a reader from a hook to a booked call: an editorial headline, one idea per slide and photography that carries the story. Move across a cover to flip through it, or open it to swipe with its caption.</p>
+      </div>
+      <ul class="covers" id="covers"></ul>
+    </section>
+
+    <section class="block block--ink" id="black-friday" aria-labelledby="bf-title">
+      <div class="block__head crop">
+        <h2 id="bf-title">Black Friday sale</h2>
+        <p>A full sale campaign: store discount, a free blood-panel giveaway and two discounted program spots, with a launch, a countdown, a draw and a winners post. Every post had to read as one campaign while the offer changed.</p>
+      </div>
+      <ul class="covers covers--dark" id="bf-grid"></ul>
+    </section>
+
+    <div class="band" data-words="Shorts|Reels|Promos|Explainers|Motion|Cuts" aria-hidden="true"><div class="band__row"></div></div>
+
+    <section class="block" id="motion" aria-labelledby="motion-title">
+      <div class="block__head crop">
+        <h2 id="motion-title" class="vtitle"><span class="vtitle__text">Video editing</span><canvas class="vtitle__canvas" aria-hidden="true"></canvas></h2>
+        <p>Explainer shorts with motion graphics, cut to voiceover and music. Website reels that turn a site into a phone-mockup walkthrough. Promo videos for sales and brands. Hover to preview, click to watch with sound.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter videos">
+        <button class="chip" aria-pressed="true" data-series="all">All <span></span></button>
+        <button class="chip" aria-pressed="false" data-series="Explainer short">Explainer shorts <span></span></button>
+        <button class="chip" aria-pressed="false" data-series="Website reel">Website reels <span></span></button>
+        <button class="chip" aria-pressed="false" data-series="Promo &amp; brand">Promo &amp; brand <span></span></button>
+      </div>
+      <ul class="reels" id="reels"></ul>
+    </section>
+
+    <section class="block" id="graphics" aria-labelledby="graphics-title">
+      <div class="block__head crop">
+        <h2 id="graphics-title">Graphic design</h2>
+        <p>Everything that isn't a carousel or a video, sorted by the kind of work: event and promo posters, social posts, logos and brand pieces, video thumbnails, and illustration and characters.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter graphics" id="design-filters"></div>
+      <ul class="design" id="design"></ul>
+      <button class="btn btn--ghost design__more" id="design-more" type="button" hidden>Show more</button>
+    </section>
+
+    <section class="block about" id="about" aria-labelledby="about-title">
+      <img class="about__photo" src="image/dale.webp" alt="Portrait of Dale Bedania" width="900" height="900" loading="lazy">
+      <div class="about__text">
+        <h2 id="about-title">About</h2>
+        <p>I'm Dale, a graphic designer and video editor from Pampanga, Philippines. From January to May 2026 I was the graphic designer at Complete Vitality, where I designed their carousels and campaigns. Before that I freelanced for NILEliteGears and Complete Vitality.</p>
+        <p>My carousels lean editorial: a strong serif headline, one clear idea per slide and photography that does half the talking. For video I care about pacing, so every cut and caption lands on the voiceover.</p>
+        <div class="about__cols">
+          <div>
+            <h3>Tools</h3>
+            <ul class="plain">
+              <li>Photoshop, Illustrator</li>
+              <li>Figma, Canva</li>
+              <li>Premiere Pro, Filmora</li>
+              <li>Remotion for code-driven motion</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Experience</h3>
+            <ul class="plain">
+              <li><strong>Graphic designer</strong>, Complete Vitality, Jan to May 2026</li>
+              <li><strong>Freelance graphic designer</strong>, NILEliteGears and Complete Vitality, Apr to Jul 2024</li>
+              <li><strong>Creator</strong>, Lumen and Usisero channels, 2026</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="contact__big">Need carousels or edits that stop the scroll?</h2>
+      <p>Tell me what you're posting and how often. I usually reply within a day.</p>
+      <div class="hero__actions">
+        <a class="btn btn--light" href="mailto:dale.bedania10@gmail.com">dale.bedania10@gmail.com</a>
+        <a class="btn btn--ghost-light" href="https://www.linkedin.com/in/dale-bedania" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="contact__foot">© 2026 Dale Bedania</p>
+    </section>
+  </main>
+
+  <!-- Carousel / image viewer -->
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer__stage">
+      <button class="viewer__nav viewer__nav--prev" id="v-prev" aria-label="Previous slide">‹</button>
+      <div class="viewer__frame" id="v-frame"></div>
+      <button class="viewer__nav viewer__nav--next" id="v-next" aria-label="Next slide">›</button>
+      <ol class="viewer__dots" id="v-dots"></ol>
+    </div>
+    <aside class="viewer__side">
+      <button class="viewer__close" id="v-close" aria-label="Close">Close</button>
+      <p class="viewer__meta" id="v-meta"></p>
+      <h2 class="viewer__title" id="viewer-title"></h2>
+      <div class="viewer__caption" id="v-caption"></div>
+      <ul class="viewer__strip" id="v-strip"></ul>
+    </aside>
+  </dialog>
+
+  <!-- Video player -->
+  <dialog class="player" id="player" aria-labelledby="player-title">
+    <video id="p-video" controls playsinline preload="metadata"></video>
+    <div class="player__bar">
+      <div>
+        <p class="viewer__meta" id="p-meta"></p>
+        <h2 id="player-title"></h2>
+      </div>
+      <button class="viewer__close" id="p-close" aria-label="Close">Close</button>
+    </div>
+  </dialog>
+
+  <script src="data.js?v=9"></script>
+  <script src="app.js?v=9"></script>
+  <script src="motion.js?v=9"></script>
+  <script src="kinetic.js?v=9"></script>
+</body>
+</html>

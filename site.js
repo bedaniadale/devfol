@@ -441,12 +441,31 @@
       var v = $('welcomeVideo');
       if (v && !v.paused) v.pause();
       $('svTitle').textContent = a.getAttribute('data-showcase');
+      // The design portfolio reuses this viewer with its own eyebrow.
+      $('svEyebrow').textContent = a.getAttribute('data-eyebrow') || 'Showcase';
+      frame.title = a.getAttribute('data-eyebrow') || 'Product showcase';
       $('svOpen').href = a.getAttribute('href');
       frame.src = a.getAttribute('href');
       dlg.showModal();
       syncLock();
     });
     $('svClose').addEventListener('click', function () { dlg.close(); });
+    /* Keys pressed inside the iframe never reach this dialog, so Esc would
+       not close it. The design portfolio posts 'viewer:close' on Esc (it can
+       be on any host). For the light same-origin showcases, listen inside
+       the frame once it loads. Either way Esc first closes the framed page's
+       own open dialog, and closes this viewer only when none is open. */
+    window.addEventListener('message', function (e) {
+      if (dlg.open && e.source === frame.contentWindow && e.data && e.data.type === 'viewer:close') dlg.close();
+    });
+    frame.addEventListener('load', function () {
+      var doc;
+      try { doc = frame.contentDocument; } catch (err) { return; }
+      if (!doc || frame.src === 'about:blank') return;
+      doc.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !doc.querySelector('dialog[open]')) dlg.close();
+      });
+    });
     dlg.addEventListener('close', function () {
       frame.src = 'about:blank';
       syncLock();
@@ -691,18 +710,42 @@
     btn.addEventListener('click', function () { setOpen(!side.classList.contains('is-open')); });
     side.addEventListener('click', function (e) { if (e.target.closest('.side-menu a')) setOpen(false); });
 
-    // Mark the last section whose top has passed 40% of the viewport; none
-    // while the hero is in view.
+    // The current section is the last one whose top has passed 40% of the
+    // viewport (none while the hero is in view). The rail fills to the
+    // current entry plus how far through that section you are; on small
+    // screens a hairline under the bar shows progress down the whole page.
+    var nav = side.querySelector('.side-nav');
+    var rail = side.querySelector('.sn-rail');
     var links = [].slice.call(side.querySelectorAll('.side-nav a'));
     var secs = links.map(function (a) { return $(a.getAttribute('href').slice(1)); });
     var queued = false;
     function spy() {
       queued = false;
-      var line = window.innerHeight * 0.4, cur = -1;
-      secs.forEach(function (sec, i) { if (sec.getBoundingClientRect().top <= line) cur = i; });
-      links.forEach(function (a, i) { a.classList.toggle('is-active', i === cur); });
+      // Reads first, then writes, so the class changes don't force layout mid-read.
+      var vh = window.innerHeight, line = vh * 0.4, cur = -1, p = 0;
+      var rects = secs.map(function (sec) { return sec.getBoundingClientRect(); });
+      rects.forEach(function (r, i) { if (r.top <= line) cur = i; });
+      if (cur >= 0) p = Math.min(1, Math.max(0, (line - rects[cur].top) / rects[cur].height));
+      var max = document.documentElement.scrollHeight - vh;
+      if (cur >= 0 && window.scrollY >= max - 2) { cur = links.length - 1; p = 1; }
+      var fill = 0, railH = rail.offsetHeight;
+      if (cur >= 0) {
+        var a = links[cur];
+        fill = Math.max(0, a.offsetTop - rail.offsetTop + a.offsetHeight * (0.5 + p * 0.5));
+        if (cur === links.length - 1 && p >= 1) fill = railH;
+      }
+      links.forEach(function (a, i) {
+        a.classList.toggle('is-active', i === cur);
+        a.classList.toggle('is-past', i < cur);
+        if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
+      nav.style.setProperty('--fill', Math.min(fill, railH) + 'px');
+      nav.style.setProperty('--on', cur < 0 ? '0' : '1');
+      side.style.setProperty('--page', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : '0');
     }
-    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(spy); } }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
     spy();
   }
 

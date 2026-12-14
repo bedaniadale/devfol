@@ -32,7 +32,7 @@ http.createServer((req, res) => {
     res.writeHead(400);
     return res.end('Bad Request');
   }
-  if (urlPath === '/') urlPath = '/index.html';
+  if (urlPath.endsWith('/')) urlPath += 'index.html';
 
   const filePath = path.join(ROOT, path.normalize(urlPath));
   if (filePath !== ROOT && !filePath.startsWith(ROOT + path.sep)) {
