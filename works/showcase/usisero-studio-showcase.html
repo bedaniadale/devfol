@@ -217,6 +217,24 @@ figcaption{margin-top:14px;color:var(--ink-3);font-size:13.5px}
 .credits .bye small{display:block;font:400 13px var(--ui);color:#9aa5c0}
 footer{padding:28px 0 56px;color:var(--ink-4);font-size:13px;display:flex;justify-content:space-between}
 </style>
+<style>
+/* Floating shortcut to the sample videos: visible from the first screen,
+   hidden while the samples themselves are on screen. Works inside the
+   portfolio's showcase dialog too (the page scrolls inside the iframe). */
+.fab{position:fixed;right:24px;bottom:24px;z-index:60;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px 0 8px;border-radius:999px;
+  background:#0d1424;color:#fff;font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 14px 34px -10px rgba(13,20,36,.55);transition:opacity .3s,transform .3s;animation:fab-in .5s .4s both}
+.fab .play{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--fab,#ff7a1a);position:relative}
+.fab .play::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--fab,#ff7a1a);animation:fab-ring 1.8s ease-out infinite}
+.fab .play svg{width:14px;height:14px;margin-left:2px;fill:#fff}
+.fab small{display:block;font:500 11px/1 Inter,system-ui,sans-serif;color:#9aa5c0;margin-top:4px}
+.fab:hover{transform:translateY(-2px)}
+.fab.away{opacity:0;transform:translateY(16px);pointer-events:none}
+@keyframes fab-ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.6)}}
+@keyframes fab-in{from{opacity:0;transform:translateY(16px)}}
+@media (max-width:600px){.fab{right:14px;bottom:14px;height:48px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.fab,.fab .play::after{animation:none}}
+</style>
 </head>
 <body>
 
@@ -512,11 +530,47 @@ footer{padding:28px 0 56px;color:var(--ink-4);font-size:13px;display:flex;justif
   </div>
 </section>
 
+<!-- SAMPLE OUTPUT -->
+<style>
+.samples{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:8px}
+.sample{margin:0}
+.sample .phone{aspect-ratio:9/16;overflow:hidden}
+.sample video{display:block;width:100%;height:100%;object-fit:cover;border-radius:30px;background:#0d1426}
+.sample figcaption{margin-top:14px;font:500 15px/1.4 var(--ui);color:var(--ink-2)}
+@media (max-width:900px){.samples{grid-template-columns:repeat(2,1fr)}}
+</style>
+<section id="samples">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="eyebrow"><b>07</b> Sample output</span><h2>What one click makes.</h2></div>
+      <p>Four videos exactly as Studio delivered them: researched, scripted in Taglish, animated, scored and rendered with no edits after the run. Press play.</p>
+    </div>
+    <div class="samples">
+      <figure class="sample">
+        <div class="phone"><video src="samples/usisero/watawat-baligtad.mp4" poster="samples/usisero/watawat-baligtad.jpg" preload="none" playsinline controls loop></video></div>
+        <figcaption>May 'war mode' pala ang watawat natin?</figcaption>
+      </figure>
+      <figure class="sample">
+        <div class="phone"><video src="samples/usisero/boondocks-bundok.mp4" poster="samples/usisero/boondocks-bundok.jpg" preload="none" playsinline controls loop></video></div>
+        <figcaption>May salitang Tagalog pala sa English dictionary?</figcaption>
+      </figure>
+      <figure class="sample">
+        <div class="phone"><video src="samples/usisero/p100-gas-tagaytay.mp4" poster="samples/usisero/p100-gas-tagaytay.jpg" preload="none" playsinline controls loop></video></div>
+        <figcaption>P100 na gas sa motor: aabot ka ba ng Tagaytay?</figcaption>
+      </figure>
+      <figure class="sample">
+        <div class="phone"><video src="samples/usisero/sabay-talon.mp4" poster="samples/usisero/sabay-talon.jpg" preload="none" playsinline controls loop></video></div>
+        <figcaption>Paano kung sabay-sabay tumalon lahat ng Pinoy?</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- CLOSING -->
 <section style="padding-top:24px">
   <div class="wrap">
     <div class="shead">
-      <div><span class="eyebrow"><b>07</b> What's next</span><h2>Ideas for the next version.</h2></div>
+      <div><span class="eyebrow"><b>08</b> What's next</span><h2>Ideas for the next version.</h2></div>
       <p>Studio already covers the daily loop. These are the gaps that show up when you use it every day.</p>
     </div>
     <div class="closing">
@@ -541,5 +595,10 @@ footer{padding:28px 0 56px;color:var(--ink-4);font-size:13px;display:flex;justif
   </div>
 </section>
 <footer class="wrap"><span>Usisero Studio · product showcase</span><span>All screenshots are of the running app, Nov 9 2026</span></footer>
+<script>document.addEventListener('play',function(e){document.querySelectorAll('.sample video').forEach(function(v){if(v!==e.target)v.pause();});},true);</script>
+<a class="fab" href="#samples" style="--fab:#ff7a1a"><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span><span>Watch videos it made<small>4 finished videos</small></span></a>
+<script>(function(){var f=document.querySelector('.fab'),s=document.getElementById('samples');if(!f||!s||!('IntersectionObserver'in window))return;
+f.addEventListener('click',function(e){e.preventDefault();s.scrollIntoView({behavior:'smooth',block:'start'});});
+new IntersectionObserver(function(es){f.classList.toggle('away',es[0].isIntersecting);},{threshold:.25}).observe(s);})();</script>
 </body>
 </html>

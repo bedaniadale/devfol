@@ -1001,3 +1001,25 @@ body.is-locked .welcome-fab { visibility: hidden; }
   .auto-card { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .auto-card { transition: none; } .auto-card:hover { transform: none; } }
+
+/* "See how it works" on the automation cards: a real button that breathes,
+   so it reads as clickable at a glance. A soft accent glow pulses out of it,
+   the arrow nudges forward, and the whole button lifts on hover. */
+.auto-go {
+  position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+  height: 42px; padding: 0 18px 0 20px; margin-top: 4px; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 15px; text-decoration: none;
+  box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+  animation: cta-glow 2.4s ease-in-out infinite;
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .2s;
+}
+.auto-go .ic { width: 16px; height: 16px; animation: cta-nudge 2.4s ease-in-out infinite; }
+.auto-go:hover { transform: translateY(-2px) scale(1.03); background: color-mix(in srgb, var(--accent) 88%, #000); animation-play-state: paused; }
+.auto-go:active { transform: scale(.96); }
+.auto-card:hover .auto-go { animation-duration: 1.2s; }
+@keyframes cta-glow {
+  0%, 100% { box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--accent) 70%, transparent), 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+  50% { box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--accent) 70%, transparent), 0 0 0 9px color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+@keyframes cta-nudge { 0%, 60%, 100% { transform: translateX(0); } 75% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .auto-go, .auto-go .ic { animation: none; } }

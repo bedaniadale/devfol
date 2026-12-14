@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Private page for clients: reached only by its link. Not linked from the
+       portfolio and kept out of search engines. Project data comes from ../site.js. -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Dale Bedania — Selected work</title>
+  <meta name="description" content="Product showcases and live work by Dale Bedania, full-stack developer and AI & automation engineer.">
+  <meta property="og:title" content="Dale Bedania — Selected work">
+  <meta property="og:description" content="Product showcases, sample output and the projects behind them.">
+  <meta property="og:image" content="https://bedaniadale.vercel.app/works/video/portfolio-reel.jpg">
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="icon" type="image/jpeg" href="../main.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafaf8; --bg-alt: #f3f3ef; --surface: #fff; --ink: #111413; --ink-2: #3b403e; --muted: #6a706d;
+      --line: #e4e4de; --line-2: #d4d4cc; --accent: #0d7a53; --accent-soft: #e5f3ec;
+      --font: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --mono: 'Geist Mono', ui-monospace, Menlo, Consolas, monospace;
+      --shadow: 0 1px 2px rgb(17 20 19 / .04), 0 18px 40px -22px rgb(17 20 19 / .25);
+      --wrap: 1120px; --gutter: clamp(18px, 4vw, 40px);
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0e1110; --bg-alt: #131716; --surface: #171b1a; --ink: #eef0ee; --ink-2: #c3c8c5; --muted: #8d938f;
+              --line: #252b29; --line-2: #313836; --accent: #3ccf96; --accent-soft: #10241c; color-scheme: dark; }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+    img, video { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+    .eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+    h1, h2, h3 { margin: 0; letter-spacing: -.035em; line-height: 1.05; font-weight: 700; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; font: 600 15px/1 var(--font);
+           text-decoration: none; background: var(--ink); color: var(--bg); border: 0; transition: background .2s, transform .2s; }
+    .btn:hover { background: var(--accent); transform: translateY(-1px); }
+    .btn.ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); }
+    .btn.ghost:hover { border-color: var(--accent); color: var(--accent); background: var(--surface); }
+    .btn.sm { height: 38px; padding: 0 16px; font-size: 14px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* top bar */
+    .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .me { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .me img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
+    .me b { font-weight: 600; letter-spacing: -.01em; }
+    .me span { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 4px 8px; border: 1px solid var(--line-2); border-radius: 999px; margin-left: 4px; }
+    .top nav { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--ink-2); }
+    .top nav a:not(.btn) { text-decoration: none; }
+    .top nav a:not(.btn):hover { color: var(--accent); }
+    @media (max-width: 760px) { .top nav a:not(.btn), .me span { display: none; } }
+
+    /* hero */
+    .hero { padding: clamp(48px, 8vw, 96px) 0 48px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+    .status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 500; margin-bottom: 22px; }
+    .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 22%, transparent); }
+    .hero h1 { font-size: clamp(40px, 6vw, 68px); }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p.lede { font-size: 18px; color: var(--ink-2); margin: 20px 0 28px; max-width: 480px; }
+    .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+    .stats { display: flex; gap: 28px; margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .stats b { display: block; font-size: 26px; letter-spacing: -.04em; }
+    .stats span { font: 500 11px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .reel { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: #000; aspect-ratio: 16/9; }
+    .reel video { width: 100%; height: 100%; object-fit: cover; }
+    .reel-cap { font: 500 12px/1 var(--mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-top: 12px; }
+    @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    section { padding: clamp(56px, 8vw, 96px) 0; }
+    .shead { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 36px; }
+    .shead h2 { font-size: clamp(30px, 4vw, 44px); max-width: 620px; }
+    .shead p { color: var(--ink-2); max-width: 400px; margin: 0; }
+    @media (max-width: 760px) { .shead { flex-direction: column; align-items: flex-start; gap: 12px; } }
+
+    /* showcase rows */
+    .cases { display: grid; gap: 28px; }
+    .case { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(24px, 4vw, 48px); align-items: center; padding: clamp(18px, 3vw, 28px);
+            background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+    .case:nth-child(even) .case-media { order: 2; }
+    .case-media { position: relative; display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--bg-alt); aspect-ratio: 16/10; }
+    .case-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+    .case-media:hover img { transform: scale(1.03); }
+    .case-media .open { position: absolute; right: 14px; bottom: 14px; font: 600 13px/1 var(--font); background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: 999px; opacity: 0; translate: 0 6px; transition: .25s; }
+    .case-media:hover .open { opacity: 1; translate: 0 0; }
+    .case-k { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .tag { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); }
+    .tag.on { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+    .case h3 { font-size: clamp(26px, 3vw, 34px); }
+    .case p.desc { color: var(--ink-2); margin: 12px 0 16px; }
+    .outs { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 8px; font-size: 15px; }
+    .outs li { display: flex; gap: 10px; }
+    .outs li::before { content: "→"; color: var(--accent); font-weight: 600; }
+    .stack { font: 400 12px/1.6 var(--mono); color: var(--muted); margin-bottom: 20px; }
+    .case .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 860px) { .case { grid-template-columns: 1fr; } .case:nth-child(even) .case-media { order: 0; } }
+
+    /* sample output */
+    .alt { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .row-h { display: flex; justify-content: space-between; align-items: baseline; margin: 34px 0 16px; }
+    .row-h:first-of-type { margin-top: 0; }
+    .row-h h3 { font-size: 22px; letter-spacing: -.02em; }
+    .row-h span { font: 500 12px/1 var(--mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+    .shorts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); gap: 16px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+    .short { margin: 0; scroll-snap-align: start; }
+    .short video { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 16px; background: #0d1110; border: 1px solid var(--line); }
+    .short figcaption { font-size: 13px; color: var(--ink-2); margin-top: 8px; line-height: 1.4; }
+
+    /* more work */
+    .more { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+    .mini { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .mini img { aspect-ratio: 16/10; object-fit: cover; object-position: 50% 0; border-bottom: 1px solid var(--line); }
+    .mini div { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .mini b { font-size: 17px; letter-spacing: -.02em; }
+    .mini p { margin: 0; font-size: 14px; color: var(--ink-2); flex: 1; }
+    .mini a { font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; margin-top: 6px; }
+
+    /* contact */
+    .cta { background: #111413; color: #f3f1ea; border-radius: 28px; padding: clamp(32px, 6vw, 64px); display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: end; }
+    .cta h2 { font-size: clamp(32px, 4.4vw, 52px); }
+    .cta h2 em { font-style: normal; color: #3ccf96; }
+    .cta p { color: #b9bebb; margin: 16px 0 0; max-width: 520px; }
+    .cta .ctas { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+    .cta .btn { justify-content: center; background: #3ccf96; color: #0c0d0c; }
+    .cta .btn.ghost { background: transparent; color: #f3f1ea; border-color: #3a403e; }
+    .cta small { font: 500 12px/1.5 var(--mono); color: #8d938f; text-align: center; }
+    @media (max-width: 760px) { .cta { grid-template-columns: 1fr; } }
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: 13px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .noscript { padding: 40px 0; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="me" href="#top"><img src="../main.jpg" alt=""><b>Dale Bedania</b><span>Private showcase</span></a>
+      <nav>
+        <a href="#showcases">Showcases</a>
+        <a href="#output">Sample output</a>
+        <a href="#more">More work</a>
+        <a class="btn sm" href="mailto:dale.bedania10@gmail.com?subject=Project%20inquiry">Contact me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="status">Available for new projects</div>
+          <h1>Work I've shipped, <em>up close.</em></h1>
+          <p class="lede">A private walkthrough of the web apps, CRMs and AI automations I've built for clients and for my own products. Every showcase is the real, running app.</p>
+          <div class="ctas">
+            <a class="btn" href="#showcases">See the showcases</a>
+            <a class="btn ghost" href="mailto:dale.bedania10@gmail.com?subject=Project%20inquiry">Talk about your project</a>
+          </div>
+          <div class="stats">
+            <div><b>25+</b><span>Products shipped</span></div>
+            <div><b>10+</b><span>Industries</span></div>
+            <div><b>&lt;24h</b><span>Reply time</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="reel"><video src="../works/video/portfolio-reel.mp4" poster="../works/video/portfolio-reel.jpg" controls playsinline preload="metadata"></video></div>
+          <div class="reel-cap">The work in 78 seconds · sound on</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="showcases" style="padding-top:24px">
+      <div class="wrap">
+        <div class="shead">
+          <div><p class="eyebrow">Product showcases</p><h2>Each one is a full case study of a live app.</h2></div>
+          <p>The problem, how I built it, and screens from the running product. Open any of them full screen.</p>
+        </div>
+        <div class="cases" id="cases"><p class="noscript">Loading projects…</p></div>
+      </div>
+    </section>
+
+    <section id="output" class="alt">
+      <div class="wrap">
+        <div class="shead">
+          <div><p class="eyebrow">Sample output</p><h2>What my automations actually deliver.</h2></div>
+          <p>Videos exactly as the pipelines produced them. No edits after the run.</p>
+        </div>
+        <div class="row-h"><h3>Usisero Studio</h3><span>Pinoy explainer videos · one click each</span></div>
+        <div class="shorts" id="usisero"></div>
+        <div class="row-h"><h3>Lumen Studio</h3><span>3D science Shorts · made and scheduled daily</span></div>
+        <div class="shorts" id="lumen"></div>
+      </div>
+    </section>
+
+    <section id="more">
+      <div class="wrap">
+        <div class="shead">
+          <div><p class="eyebrow">More work</p><h2>Other projects and design.</h2></div>
+          <p>Websites, portals and platforms, plus the graphic design and video side of what I do.</p>
+        </div>
+        <div class="more" id="moreList"></div>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="cta">
+          <div>
+            <h2>Have something in mind? <em>Let's build it.</em></h2>
+            <p>Tell me how your business works and what you need. I'll reply within 24 hours with how I'd build it.</p>
+          </div>
+          <div class="ctas">
+            <a class="btn" href="mailto:dale.bedania10@gmail.com?subject=Project%20inquiry">dale.bedania10@gmail.com</a>
+            <a class="btn ghost" href="https://www.linkedin.com/in/dale-bedania" target="_blank" rel="noopener">LinkedIn</a>
+            <small>(0921) 082 8947 · Pampanga, PH · remote worldwide</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© Dale Bedania</span><a href="../" style="color:inherit">bedaniadale.vercel.app</a></div></footer>
+
+  <script>
+  (function () {
+    var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var up = function (p) { return '../' + p; };
+    var name = function (p) { return p.short || String(p.title).split(' — ')[0]; };
+    var webImg = function (p) { return up(p.img.replace(/^works\/(.+)\.\w+$/, 'works/web/$1.webp')); };
+
+    /* Sample output (files live under works/). */
+    var USISERO = [['watawat-baligtad', "May 'war mode' pala ang watawat natin?"], ['boondocks-bundok', 'May salitang Tagalog pala sa English dictionary?'],
+      ['p100-gas-tagaytay', 'P100 na gas sa motor: aabot ka ba ng Tagaytay?'], ['sabay-talon', 'Paano kung sabay-sabay tumalon lahat ng Pinoy?']];
+    var LUMEN = [['lituya-wave', 'This Wave Climbed Higher Than the Empire State'], ['microwave-works', 'How a Microwave Heats Your Food'],
+      ['gecko-glass', 'How a Gecko Walks on Glass'], ['tornado-throw', 'What If a Tornado Picked You Up?'], ['blue-whale-biggest', 'The Heaviest Animal Ever Is Alive Right Now'],
+      ['shooting-star-sand', 'That Shooting Star Is a Grain of Sand'], ['quicksand', 'What If You Fell Into Quicksand?'], ['submarine-dive', 'How Submarines Work']];
+    var vid = function (src, poster, cap) {
+      return '<figure class="short"><video src="' + src + '" poster="' + poster + '" preload="none" controls playsinline loop></video>' +
+        (cap ? '<figcaption>' + esc(cap) + '</figcaption>' : '') + '</figure>';
+    };
+    document.getElementById('usisero').innerHTML = USISERO.map(function (s) {
+      return vid(up('works/showcase/samples/usisero/' + s[0] + '.mp4'), up('works/showcase/samples/usisero/' + s[0] + '.jpg'), s[1]);
+    }).join('');
+    document.getElementById('lumen').innerHTML = LUMEN.map(function (s) { return vid(up('works/showcase/samples/lumen/' + s[0] + '.mp4'), up('works/showcase/samples/lumen/' + s[0] + '.jpg'), s[1]); }).join('');
+    // One video plays at a time.
+    document.addEventListener('play', function (e) { document.querySelectorAll('video').forEach(function (v) { if (v !== e.target) v.pause(); }); }, true);
+
+    /* Projects: read the PROJECTS array straight from the portfolio's site.js,
+       so this page always matches the site. */
+    fetch('../site.js', { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (src) {
+      var a = src.indexOf('var PROJECTS = [');
+      var b = src.indexOf('\n  ];', a);
+      var PROJECTS = new Function('CLIENT_ONLY', 'return ' + src.slice(a + 'var PROJECTS = '.length, b + 4))('client');
+      var shows = PROJECTS.filter(function (p) { return p.showcase; });
+      var rest = PROJECTS.filter(function (p) { return !p.showcase; });
+
+      document.getElementById('cases').innerHTML = shows.map(function (p) {
+        var cs = p.caseStudy || {};
+        var site = p.site && p.site !== 'client' ? p.site : '';
+        var status = p.status || (site ? 'Live' : '');
+        return '<article class="case">' +
+          '<a class="case-media" href="' + up(p.showcase) + '" target="_blank" rel="noopener"><img src="' + webImg(p) + '" alt="' + esc(name(p)) + ' screenshot" loading="lazy" onerror="this.onerror=null;this.src=\'' + up(p.img) + '\'"><span class="open">Open showcase ↗</span></a>' +
+          '<div><div class="case-k"><span class="tag on">' + esc(p.badge) + '</span>' + (status ? '<span class="tag">' + esc(status) + '</span>' : '') + '</div>' +
+          '<h3>' + esc(name(p)) + '</h3><p class="desc">' + esc(p.desc) + '</p>' +
+          (cs.outcome ? '<ul class="outs">' + cs.outcome.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>' : '') +
+          '<div class="stack">' + (p.langs || []).map(esc).join(' · ') + '</div>' +
+          '<div class="ctas"><a class="btn sm" href="' + up(p.showcase) + '" target="_blank" rel="noopener">Open showcase ↗</a>' +
+          (site ? '<a class="btn sm ghost" href="https://' + esc(site) + '" target="_blank" rel="noopener">Visit live site</a>' : '') + '</div></div></article>';
+      }).join('');
+
+      document.getElementById('moreList').innerHTML = rest.map(function (p) {
+        var site = p.site && p.site !== 'client' ? p.site : '';
+        var link = site ? '<a href="https://' + esc(site) + '" target="_blank" rel="noopener">' + esc(site) + ' ↗</a>' : '';
+        return '<div class="mini"><img src="' + webImg(p) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + up(p.img) + '\'"><div><span class="tag" style="align-self:flex-start">' + esc(p.badge || 'Project') + '</span><b>' + esc(name(p)) + '</b><p>' + esc(p.desc) + '</p>' + link + '</div></div>';
+      }).join('') +
+        '<div class="mini"><img src="../works/web/design-portfolio.webp" alt="" loading="lazy" onerror="this.style.display=\'none\'"><div><span class="tag" style="align-self:flex-start">Graphic design &amp; video</span><b>Design portfolio</b><p>Posters, social carousels, a full Black Friday campaign, logos and short-form reels.</p><a href="../design/" target="_blank" rel="noopener">Open the design portfolio ↗</a></div></div>';
+    }).catch(function () {
+      document.getElementById('cases').innerHTML = '<p class="noscript">Projects could not load. See them at <a href="../">bedaniadale.vercel.app</a>.</p>';
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16203a;--ink-2:#3d4a6b;--ink-3:#6b7593;--ink-4:#9aa3bd;
+  --paper:#faf7f0;--paper-2:#f2ede2;--card:#fffdf8;--line:#e8e1d2;--line-2:#d8cfbb;
+  --night:#0d1424;--night-2:#141d33;--night-line:#26304d;--night-text:#c9d2ea;
+  --gold:#e8b84a;--gold-d:#9a6c0e;--gold-bg:#fbefcf;
+  --sky:#3a9be8;--sky-d:#1f7fcf;--sky-bg:#e2f0fc;
+  --orange:#ff7a1a;--orange-bg:#ffe8d3;--green:#2c8a3e;--green-bg:#ddf2dd;
+  --display:"Fredoka",sans-serif;--ui:"Inter",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",Consolas,monospace;
+  --sh-2:0 2px 4px rgba(22,32,58,.06),0 10px 24px rgba(22,32,58,.10);
+  --sh-3:0 6px 14px rgba(22,32,58,.08),0 30px 60px rgba(22,32,58,.16);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#fff;color:var(--ink);font:400 16px/1.6 var(--ui);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;margin:0;letter-spacing:.1px}
+p{margin:0}
+figure{margin:0}
+figcaption{margin-top:14px;color:var(--ink-3);font-size:13.5px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,72px)}
+section{padding:clamp(48px,7vw,80px) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d)}
+.eyebrow b{font:600 13px/1 var(--mono);color:var(--ink-4);letter-spacing:0}
+.shead{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:40px}
+.shead h2{font-size:clamp(32px,4vw,46px);line-height:1.05;margin-top:14px}
+.shead p{color:var(--ink-2);font-size:17px}
+.dark .shead p{color:var(--night-text)}
+.dark .eyebrow{color:var(--gold)}
+.browser{border-radius:18px;background:var(--card);border:1px solid var(--line-2);box-shadow:var(--sh-3);overflow:hidden}
+.browser .bar{display:flex;align-items:center;gap:7px;height:38px;padding:0 16px;background:var(--paper-2);border-bottom:1px solid var(--line)}
+.browser .bar i{width:11px;height:11px;border-radius:50%;background:var(--line-2)}
+.browser .bar span{margin-left:14px;flex:0 1 320px;height:22px;border-radius:999px;background:var(--card);font:500 12px/22px var(--ui);color:var(--ink-3);padding:0 12px}
+.browser img{width:100%}
+.phone{background:var(--night);border-radius:38px;padding:9px;box-shadow:var(--sh-3)}
+.phone img,.phone video{width:100%;border-radius:30px}
+.pill{display:inline-flex;align-items:center;gap:6px;font:500 13px/26px var(--ui);padding:0 12px;border-radius:999px;background:var(--paper-2);color:var(--ink-2);white-space:nowrap}
+.pill.gold{background:var(--gold-bg);color:var(--gold-d)}.pill.sky{background:var(--sky-bg);color:#1c5c99}
+.pill.or{background:var(--orange-bg);color:#c85a07}.pill.em{background:var(--green-bg);color:var(--green)}
+
+/* hero */
+.hero{padding:56px 0 0}
+.herobox{position:relative;background:var(--night);color:#fff;border-radius:36px;padding:clamp(28px,5vw,56px) clamp(24px,5vw,56px) 0;overflow:hidden}
+.herobox::before{content:"";position:absolute;right:-120px;top:-160px;width:620px;height:620px;border-radius:50%;background:radial-gradient(closest-side,rgba(232,184,74,.28),transparent 70%)}
+.brandrow{position:relative;display:flex;align-items:center;gap:14px}
+.brandrow img{width:54px;height:54px;border-radius:50%}
+.wordmark{font:600 28px/1 var(--display)}
+.wordmark em{font-style:normal;color:var(--gold)}
+.handle{color:var(--ink-4);font-size:15px}
+.herogrid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;margin-top:44px;align-items:start}
+.hero h1{font-size:clamp(44px,6vw,70px);line-height:.98;letter-spacing:-.5px}
+.hero h1 span{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold)}
+.hero .lede{font-size:19px;color:var(--night-text);margin-top:22px;max-width:540px}
+.herochips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.herochips .pill{background:var(--night-2);color:var(--night-text);border:1px solid var(--night-line)}
+.herothumbs{display:flex;gap:14px;justify-content:flex-end;align-items:flex-start}
+.herothumbs .phone{width:150px;padding:6px;border-radius:26px;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.herothumbs .phone video{border-radius:20px}
+.herothumbs .phone:nth-child(2){margin-top:44px}
+.herothumbs .phone:nth-child(3){margin-top:14px}
+.heroshot{position:relative;margin:52px -8px 0}
+.heroshot .browser{border-radius:18px 18px 0 0;border-bottom:0;max-height:520px;box-shadow:0 -10px 60px rgba(0,0,0,.35)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:40px}
+.facts div{padding:22px 24px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font:600 34px/1.1 var(--display)}
+.facts span{color:var(--ink-3);font-size:14px}
+
+/* problem */
+.problem{display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
+.chain{border:1px solid var(--line);border-radius:26px;background:var(--card);overflow:hidden}
+.chain div{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:14px 22px;border-top:1px solid var(--line)}
+.chain div:first-child{border-top:0}
+.chain i{font:600 14px/1 var(--display);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--paper-2);color:var(--ink-2);font-style:normal}
+.chain b{font-weight:500}
+.chain small{color:var(--ink-3);font-size:13px}
+.who{display:flex;flex-direction:column;gap:18px}
+.quote{background:var(--night);color:#fff;border-radius:26px;padding:30px 32px}
+.quote p{font:500 22px/1.35 var(--display)}
+.quote cite{display:block;margin-top:14px;font:400 14px/1.4 var(--ui);color:var(--night-text);font-style:normal}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px 28px}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p,.card ul{color:var(--ink-2);font-size:15px}
+.card ul{margin:10px 0 0;padding-left:18px}
+.card li{margin:4px 0}
+
+/* features */
+.feature{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center;padding:44px 0;border-top:1px solid var(--line)}
+.feature.flip{grid-template-columns:1.2fr .8fr}
+.feature.flip .ftext{order:2}
+.feature .num{font:600 14px/1 var(--mono);color:var(--gold-d)}
+.feature h3{font-size:34px;line-height:1.08;margin:12px 0 14px}
+.feature p{color:var(--ink-2);font-size:16.5px}
+.feature .ui{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.copyline{margin-top:18px;border-left:3px solid var(--gold-bg);padding-left:14px;color:var(--ink-3);font-size:14.5px}
+.copyline b{color:var(--ink);font-weight:500}
+
+/* pipeline */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 22px 24px}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 16px/1 var(--display)}
+.step.hot .n{background:var(--gold);color:var(--night)}
+.step.ok .n{background:var(--green)}
+.step h4{font-size:19px;margin:16px 0 6px}
+.step p{color:var(--ink-2);font-size:14.5px}
+.checks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.check{border:1px dashed var(--line-2);border-radius:18px;padding:16px 18px;background:#fff}
+.check code{font:500 12.5px/1 var(--mono);color:var(--gold-d)}
+.check p{color:var(--ink-2);font-size:14px;margin-top:8px}
+
+/* output */
+.dark{background:var(--night);color:#fff}
+.shorts{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px}
+.short{margin:0}
+.short .phone{background:#000;border-radius:30px;padding:7px;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.short video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:24px;background:#000}
+.short figcaption{color:var(--night-text);font-size:13.5px}
+.short figcaption b{display:block;color:#fff;font-weight:600;font-size:14.5px}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.mobiles{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:center;margin-top:36px}
+.mobiles .phone{border-radius:34px;padding:8px}
+
+/* closing */
+.closing{display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
+.road{display:flex;flex-direction:column;gap:14px}
+.road > div{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px}
+.road i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gold-bg);color:var(--gold-d);display:grid;place-items:center;font:600 15px/1 var(--display);font-style:normal}
+.road b{font-family:var(--display);font-weight:600;font-size:18px}
+.road p{color:var(--ink-2);font-size:14.5px;margin-top:4px}
+.credits{background:var(--night);color:#fff;border-radius:26px;padding:30px 32px}
+.credits h3{font-size:22px;margin-bottom:14px}
+.credits dl{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;margin:0;font-size:14.5px}
+.credits dt{color:var(--ink-4)}
+.credits dd{margin:0;color:var(--night-text)}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px 0 44px;color:var(--ink-3);font-size:13.5px;border-top:1px solid var(--line)}
+
+@media (max-width:900px){
+  .shead,.herogrid,.problem,.feature,.feature.flip,.gallery,.mobiles,.closing{grid-template-columns:1fr}
+  .feature.flip .ftext{order:0}
+  .herothumbs{justify-content:flex-start}
+  .facts,.flow,.checks{grid-template-columns:1fr 1fr}
+  .facts div:nth-child(2){border-right:0}
+  .mobiles .phone{max-width:260px}
+}
+</style>
+<style>
+/* Floating shortcut to the sample videos: visible from the first screen,
+   hidden while the samples themselves are on screen. Works inside the
+   portfolio's showcase dialog too (the page scrolls inside the iframe). */
+.fab{position:fixed;right:24px;bottom:24px;z-index:60;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px 0 8px;border-radius:999px;
+  background:#0d1424;color:#fff;font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 14px 34px -10px rgba(13,20,36,.55);transition:opacity .3s,transform .3s;animation:fab-in .5s .4s both}
+.fab .play{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--fab,#ff7a1a);position:relative}
+.fab .play::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--fab,#ff7a1a);animation:fab-ring 1.8s ease-out infinite}
+.fab .play svg{width:14px;height:14px;margin-left:2px;fill:#fff}
+.fab small{display:block;font:500 11px/1 Inter,system-ui,sans-serif;color:#9aa5c0;margin-top:4px}
+.fab:hover{transform:translateY(-2px)}
+.fab.away{opacity:0;transform:translateY(16px);pointer-events:none}
+@keyframes fab-ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.6)}}
+@keyframes fab-in{from{opacity:0;transform:translateY(16px)}}
+@media (max-width:600px){.fab{right:14px;bottom:14px;height:48px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.fab,.fab .play::after{animation:none}}
+</style>
+<style>
+/* Lumen's hero and output are dark navy, so its button is the gold one. */
+.fab{background:#e8b84a;color:#0d1424;border-color:rgba(13,20,36,.15);box-shadow:0 14px 34px -8px rgba(232,184,74,.55),0 6px 16px -6px rgba(0,0,0,.4)}
+.fab .play{background:#0d1424}
+.fab .play::after{border-color:#e8b84a;inset:-5px}
+.fab .play svg{fill:#e8b84a}
+.fab small{color:#4a3a12}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="herobox">
+      <div class="brandrow"><img src="shots/lumen/logo.jpg" alt=""><div><div class="wordmark">Lumen <em>Studio</em></div><div class="handle">@thelumendaily · YouTube Shorts &amp; Facebook Reels</div></div></div>
+      <div class="herogrid">
+        <div>
+          <span class="eyebrow">Case study · AI automation</span>
+          <h1 style="margin-top:16px">A science channel that <span>makes and posts itself.</span></h1>
+          <p class="lede">Lumen Studio is the daily app behind a faceless 3D science channel. One button starts a headless Claude Code run that picks the topic, writes and voices the script, builds a brand-new 3D animation, checks its own work and schedules the Short on YouTube and Facebook.</p>
+          <div class="herochips">
+            <span class="pill">What If</span><span class="pill">Wait, What?</span><span class="pill">How It Works</span>
+            <span class="pill">Remotion + three.js</span><span class="pill">Headless Claude Code</span>
+          </div>
+        </div>
+        <div class="herothumbs">
+          <div class="phone"><video src="samples/lumen/lituya-wave.mp4" poster="samples/lumen/lituya-wave.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+          <div class="phone"><video src="samples/lumen/gecko-glass.mp4" poster="samples/lumen/gecko-glass.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+          <div class="phone"><video src="samples/lumen/tornado-throw.mp4" poster="samples/lumen/tornado-throw.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+        </div>
+      </div>
+      <div class="heroshot"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>localhost:4400 · Week</span></div><img src="shots/lumen/01-week.jpg" alt="Lumen Studio week planner with three posted Shorts a day"></div></div>
+    </div>
+    <div class="facts">
+      <div><b>119</b><span>Shorts rendered, each its own animation</span></div>
+      <div><b>3 a day</b><span>Reels at 1, 5 and 7 PM, every day</span></div>
+      <div><b>2</b><span>Platforms scheduled: YouTube and Facebook</span></div>
+      <div><b>4</b><span>Automatic checks on every render</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- PROBLEM -->
+<section>
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="eyebrow"><b>01</b> The problem</span><h2>A Shorts channel is a studio's job, every single day.</h2></div>
+      <p>Growth on Shorts needs volume and quality at the same time. Template engines give you volume, but every video looks the same and viewers swipe away.</p>
+    </div>
+    <div class="problem">
+      <div class="chain">
+        <div><i>1</i><b>Find a topic people are curious about today</b><small>research</small></div>
+        <div><i>2</i><b>Write a script with a hook in the first 2.5 seconds</b><small>writing</small></div>
+        <div><i>3</i><b>Record the voice-over</b><small>voice</small></div>
+        <div><i>4</i><b>Storyboard and animate a 3D world for that one idea</b><small>animation</small></div>
+        <div><i>5</i><b>Music, sound effects, captions, thumbnail</b><small>post</small></div>
+        <div><i>6</i><b>Check it, then upload and schedule on two platforms</b><small>publishing</small></div>
+        <div><i>×3</i><b>Again, three times a day, with no repeats</b><small>daily</small></div>
+      </div>
+      <div class="who">
+        <div class="quote"><p>“No template, no fixed structure. Every Short should be a new concept.”</p><cite>The brief that shaped the whole system</cite></div>
+        <div class="card"><h3>Built for one person running a channel</h3><ul><li>A faceless channel with three series and one narrator</li><li>Posts three Reels a day without opening YouTube Studio or Meta Business Suite</li><li>Keeps the final say: every Short can be reviewed or changed before it goes out</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="eyebrow"><b>02</b> Key features</span><h2>A week planner that runs a production line.</h2></div>
+      <p>Each tab answers one question: what is going out, when, from which account, and in whose voice.</p>
+    </div>
+
+    <div class="feature">
+      <div class="ftext">
+        <span class="num">01 — Make</span>
+        <h3>Pick how many. Press Make Short.</h3>
+        <p>Choose one to five Shorts, a series or let Claude pick, a look (Studio, Original, Anime cel or Claymation) and an optional topic idea. Each Short gets its own Claude Code terminal, and they all run at the same time.</p>
+        <div class="ui"><span class="pill gold">Claude picks</span><span class="pill">What If</span><span class="pill">Wait, What?</span><span class="pill">How It Works</span></div>
+        <p class="copyline"><b>Usually 10 to 20 minutes</b> from the button to a finished, checked Short.</p>
+      </div>
+      <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>localhost:4400 · Make Shorts for this day</span></div><img src="shots/lumen/06-make.jpg" alt="Make Shorts panel" loading="lazy"></div></figure>
+    </div>
+
+    <div class="feature flip">
+      <div class="ftext">
+        <span class="num">02 — Review</span>
+        <h3>Every Short arrives as a posting checklist.</h3>
+        <p>The video, its thumbnail, the hook, the title and the description with hashtags, each with a copy button. Upload status for YouTube and Facebook sits on the card. "Ask for a change" sends a note back to Claude and re-renders only that Short.</p>
+        <div class="ui"><span class="pill em">Scheduled</span><span class="pill sky">Studio look</span><span class="pill">Ask for a change</span></div>
+      </div>
+      <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>localhost:4400 · Monday's Shorts</span></div><img src="shots/lumen/02-card.jpg" alt="Short card with copy buttons and upload status" loading="lazy"></div></figure>
+    </div>
+
+    <div class="feature">
+      <div class="ftext">
+        <span class="num">03 — Calendar</span>
+        <h3>The whole posting grid at a glance.</h3>
+        <p>Week, month and list views show every Short in its time slot, colour-coded as posted, scheduled, planned or failed, with the next upload pinned at the top.</p>
+        <div class="ui"><span class="pill em">Posted</span><span class="pill sky">Scheduled</span><span class="pill">Planned</span><span class="pill or">Failed</span></div>
+      </div>
+      <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>localhost:4400 · Calendar</span></div><img src="shots/lumen/03-calendar.jpg" alt="Calendar with Shorts in their daily time slots" loading="lazy"></div></figure>
+    </div>
+
+    <div class="feature flip">
+      <div class="ftext">
+        <span class="num">04 — Schedule</span>
+        <h3>Uploads itself, only to the right accounts.</h3>
+        <p>The studio drives its own Chrome to upload and schedule each Short on YouTube and Facebook in fixed daily slots. It is locked to the channel's own YouTube and Facebook Page ids, so it can never post anywhere else.</p>
+        <div class="ui"><span class="pill em">Locked to the channel</span><span class="pill">Daily time slots</span><span class="pill gold">Confirm &amp; upload</span></div>
+      </div>
+      <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>localhost:4400 · Schedule</span></div><img src="shots/lumen/04-schedule.jpg" alt="Schedule tab with locked accounts and daily slots" loading="lazy"></div></figure>
+    </div>
+
+    <div class="feature">
+      <div class="ftext">
+        <span class="num">05 — Voice &amp; channel</span>
+        <h3>One narrator, one channel voice.</h3>
+        <p>Pick the narrator, speed and pitch, test a line, and every new Short uses it. The three series and what each one is about live here too, so every run writes in the channel's voice.</p>
+      </div>
+      <figure><div class="browser"><div class="bar"><i></i><i></i><i></i><span>localhost:4400 · Voice &amp; channel</span></div><img src="shots/lumen/05-voice.jpg" alt="Voice and channel settings" loading="lazy"></div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="eyebrow"><b>03</b> How a Short gets made</span><h2>No template. Every Short is written from scratch.</h2></div>
+      <p>The run writes a storyboard and a fresh Remotion + three.js composition for that one idea, then has to pass the same checks every time.</p>
+    </div>
+    <div class="flow">
+      <div class="step"><div class="n">1</div><h4>Topic &amp; script</h4><p>Picks a fact or a "what if" that's trending, and writes it with the hook spoken in the first 2.5 seconds.</p></div>
+      <div class="step"><div class="n">2</div><h4>Voice</h4><p>Generates the narration in the channel's voice and times every caption word to it.</p></div>
+      <div class="step hot"><div class="n">3</div><h4>Its own 3D world</h4><p>Builds the actual thing the line is about, with one continuous camera move, light and sound placed on every reveal.</p></div>
+      <div class="step ok"><div class="n">4</div><h4>Render &amp; schedule</h4><p>Renders the video, thumbnail and a 12–15 s loop cut for Facebook, then slots it into the schedule.</p></div>
+    </div>
+    <div class="checks">
+      <div class="check"><code>hookcheck</code><p>Is the hook on screen and spoken in the first seconds? Does something new happen every ~1.2 s?</p></div>
+      <div class="check"><code>audiocheck</code><p>Loudness and true peak measured, and sound landing on the visual events.</p></div>
+      <div class="check"><code>motioncheck</code><p>Catches hard cuts, strobes, smears, jolts and stalls before anyone sees them.</p></div>
+      <div class="check"><code>stills</code><p>A contact sheet of frames for a visual pass, with fix rounds until it's clean.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTPUT -->
+<section id="samples" class="dark">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="eyebrow"><b>04</b> Sample output</span><h2>What came out the other end.</h2></div>
+      <p>Shorts exactly as Lumen Studio delivered and posted them. No edits after the run. Press play, sound on.</p>
+    </div>
+    <div class="shorts" id="shorts"></div>
+  </div>
+</section>
+
+<!-- MOBILE -->
+<section>
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="eyebrow"><b>05</b> On the phone</span><h2>Check the day from anywhere.</h2></div>
+      <p>The planner works at phone width too: today's Shorts, what's posted and the Make button, one thumb away.</p>
+    </div>
+    <div class="mobiles">
+      <div class="phone"><img src="shots/lumen/07-mobile.jpg" alt="Lumen Studio on a phone" loading="lazy"></div>
+      <div class="card"><h3>Stack</h3><ul>
+        <li><b>App:</b> Node <code>http</code> server and a plain-DOM UI at localhost:4400</li>
+        <li><b>Runs:</b> headless Claude Code, one terminal per Short, streamed live into the UI</li>
+        <li><b>Video:</b> Remotion 4, React Three Fiber, three.js, postprocessing</li>
+        <li><b>Voice &amp; sound:</b> neural text-to-speech, a music library, CC0 sound effects fetched on demand</li>
+        <li><b>Publishing:</b> Playwright driving the studio's own Chrome for YouTube and Facebook</li>
+        <li><b>Feedback:</b> a Facebook scoreboard that ranks every Reel so the next topics follow what got watched</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="shead">
+      <div><span class="eyebrow"><b>06</b> Results</span><h2>One person, a full channel's output.</h2></div>
+      <p>The studio turned a daily production job into a review job.</p>
+    </div>
+    <div class="closing">
+      <div class="road">
+        <div><i>1</i><div><b>119 finished Shorts</b><p>Each one with its own storyboard and animation code, not a template with new text.</p></div></div>
+        <div><i>2</i><div><b>Three Reels a day, no manual uploads</b><p>Scheduled on YouTube and Facebook in fixed slots, every day, with no gaps or bursts.</p></div></div>
+        <div><i>3</i><div><b>Quality checked before it ships</b><p>Hook, pacing, loudness and smoothness are measured on every render, and failures are fixed first.</p></div></div>
+      </div>
+      <div class="credits">
+        <h3>Credits</h3>
+        <dl>
+          <dt>Product</dt><dd>Lumen Studio, for @thelumendaily</dd>
+          <dt>Role</dt><dd>Product design, full-stack development, AI pipeline</dd>
+          <dt>Runs</dt><dd>Claude Code, headless</dd>
+          <dt>Videos</dt><dd>Remotion, three.js, React Three Fiber</dd>
+          <dt>Publishing</dt><dd>Playwright, YouTube and Facebook</dd>
+          <dt>Type</dt><dd>Fredoka · Inter · Instrument Serif</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wrap"><footer><span>Lumen Studio · product showcase</span><span>Screenshots of the running app, December 2026</span></footer></div>
+
+<script>
+(function () {
+  var S = [
+    ['lituya-wave', 'Wait, What?', 'This Wave Climbed Higher Than the Empire State'],
+    ['microwave-works', 'How It Works', 'How a Microwave Heats Your Food'],
+    ['gecko-glass', 'How It Works', 'How a Gecko Walks on Glass'],
+    ['tornado-throw', 'What If', 'What If a Tornado Picked You Up?'],
+    ['blue-whale-biggest', 'Wait, What?', 'The Heaviest Animal Ever Is Alive Right Now'],
+    ['shooting-star-sand', 'Wait, What?', 'That Shooting Star Is a Grain of Sand'],
+    ['quicksand', 'What If', 'What If You Fell Into Quicksand?'],
+    ['submarine-dive', 'How It Works', 'How Submarines Work']
+  ];
+  document.getElementById('shorts').innerHTML = S.map(function (s) {
+    return '<figure class="short"><div class="phone"><video src="samples/lumen/' + s[0] + '.mp4" poster="samples/lumen/' + s[0] + '.jpg" preload="none" controls playsinline loop></video></div>' +
+      '<figcaption><b>' + s[2] + '</b>' + s[1] + '</figcaption></figure>';
+  }).join('');
+  // One Short with sound at a time; the hero loops stay muted.
+  document.addEventListener('play', function (e) {
+    if (e.target.muted) return;
+    document.querySelectorAll('#shorts video').forEach(function (v) { if (v !== e.target) v.pause(); });
+  }, true);
+})();
+</script>
+<a class="fab" href="#samples" style="--fab:#e8b84a"><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span><span>Watch Shorts it made<small>8 finished Shorts</small></span></a>
+<script>(function(){var f=document.querySelector('.fab'),s=document.getElementById('samples');if(!f||!s||!('IntersectionObserver'in window))return;
+f.addEventListener('click',function(e){e.preventDefault();s.scrollIntoView({behavior:'smooth',block:'start'});});
+new IntersectionObserver(function(es){f.classList.toggle('away',es[0].isIntersecting);},{threshold:.25}).observe(s);})();</script>
+</body>
+</html>
